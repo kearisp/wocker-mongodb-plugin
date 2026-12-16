@@ -1,5 +1,4 @@
 import {Plugin, PluginConfigService} from "@wocker/core";
-
 import {MongodbController} from "./controllers/MongodbController";
 import {MongodbService} from "./services/MongodbService";
 
@@ -12,8 +11,4 @@ import {MongodbService} from "./services/MongodbService";
         MongodbService
     ]
 })
-export default class MongodbPlugin {
-    public async load() {
-        console.log(">_<");
-    }
-}
+export default class MongodbPlugin {}

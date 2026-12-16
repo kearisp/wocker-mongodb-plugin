@@ -2,11 +2,10 @@ import {
     Injectable,
     PluginConfigService,
     DockerService,
-    ProxyService,
-    FileSystem
+    ProxyService
 } from "@wocker/core";
 import {promptInput, promptConfirm, promptSelect} from "@wocker/prompts";
-import {demuxOutput} from "@wocker/helpers";
+import {demuxOutput, FileSystem} from "@wocker/helpers";
 import {formatDate} from "date-fns/format";
 import CliTable from "cli-table3";
 import {MongodbPluginConfig} from "../makes/MongodbPluginConfig";

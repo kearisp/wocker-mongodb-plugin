@@ -8,6 +8,20 @@
 
 [![npm total downloads](https://img.shields.io/npm/dt/@wocker/mongodb-plugin.svg)](https://www.npmjs.com/package/@wocker/mongodb-plugin)
 
+> ⚠️ **This plugin is deprecated.** It is replaced by the [db plugin](https://www.npmjs.com/package/@wocker/db-plugin) (provider `mongodb`). It still works, but it gets no new features or fixes.
+>
+> To migrate your MongoDB services:
+>
+> ```shell
+> ws plugin:install db
+> ws db:migrate --provider mongodb
+> ws plugin:remove mongodb
+> ```
+>
+> The migration copies only the configs: the containers and the data stay where they are and are shared with the db plugin. After it, don't run `ws mongodb:destroy` — it removes the data the migrated instance uses.
+>
+> If you don't need the db plugin, run `ws mongodb:destroy <name>` for each MongoDB service before `ws plugin:remove mongodb`: removing the plugin leaves the containers and the data in place.
+
 ## Installation
 
 **Note:** It is recommended to install Wocker globally to ensure accessibility from any directory in your terminal.

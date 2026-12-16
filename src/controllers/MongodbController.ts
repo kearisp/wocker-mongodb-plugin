@@ -20,12 +20,10 @@ export class MongodbController {
     @Description("Opens an interactive mongosh session for a specified MongoDB service.")
     public async mongosh(
         @Param("name")
+        @Description("Name of the MongoDB service")
         name?: string,
-        @Option("database", {
-            type: "string",
-            alias: "d",
-            description: "<name> Specify the database to connect to"
-        })
+        @Option("database", "d")
+        @Description("Specify the database to connect to")
         database?: string
     ): Promise<void> {
         await this.mongodbService.mongosh(name, database);
@@ -34,11 +32,8 @@ export class MongodbController {
     @Command("mongodb:init")
     @Description("Initializes the MongoDB configuration.")
     public async init(
-        @Option("admin-hostname", {
-            type: "string",
-            alias: "A",
-            description: "Specifies the mongo-express hostname."
-        })
+        @Option("admin-hostname", "A")
+        @Description("Specifies the mongo-express hostname.")
         adminHostname?: string
     ): Promise<void> {
         await this.mongodbService.init(adminHostname);
@@ -48,24 +43,16 @@ export class MongodbController {
     @Description("Creates a MongoDB service with configurable credentials, host, and storage options.")
     public async create(
         @Param("name")
+        @Description("Name of the MongoDB service")
         name?: string,
-        @Option("user", {
-            type: "string",
-            alias: "u",
-            description: "The username to start the service with"
-        })
+        @Option("user", "u")
+        @Description("The username to start the service with")
         username?: string,
-        @Option("password", {
-            type: "string",
-            alias: "p",
-            description: "The password to start the service with"
-        })
+        @Option("password", "p")
+        @Description("The password to start the service with")
         password?: string,
-        @Option("image", {
-            type: "string",
-            alias: "i",
-            description: "The image to start the service with, e.g. \"mongo:6\""
-        })
+        @Option("image", "i")
+        @Description("The image to start the service with, e.g. \"mongo:6\"")
         image?: string,
         @Option("container-port")
         @Description("Port on which the database container will be accessible on the host")
@@ -84,31 +71,25 @@ export class MongodbController {
     @Description("Upgrades a specified MongoDB service instance.")
     public async upgrade(
         @Param("name")
+        @Description("Name of the MongoDB service")
         name?: string,
-        @Option("image", {
-            type: "string",
-            alias: "i",
-            description: "The image to start the service with, e.g. \"mongo:6\""
-        })
+        @Option("image", "i")
+        @Description("The image to start the service with, e.g. \"mongo:6\"")
         image?: string,
-        @Option("volume", {
-            type: "string",
-            alias: "v",
-            description: "The volume name to start the service with"
-        })
+        @Option("volume", "v")
+        @Description("The volume name to start the service with")
         volume?: string,
-        @Option("config-volume", {
-            type: "string",
-            alias: "V",
-            description: "The config volume name to start the service with"
-        })
+        @Option("config-volume", "V")
+        @Description("The config volume name to start the service with")
         configVolume?: string,
         @Option("container-port")
         @Description("Port on which the database container will be accessible on the host")
         containerPort?: number,
         @Option("enable-admin")
+        @Description("Enable mongo-express admin")
         enableAdmin?: boolean,
         @Option("disable-admin")
+        @Description("Disable mongo-express admin")
         disableAdmin?: boolean
     ): Promise<void> {
         await this.mongodbService.upgrade({
@@ -134,18 +115,13 @@ export class MongodbController {
     @Description("Destroys a specified MongodbDB service instance with an option to force deletion.")
     public async destroy(
         @Param("name")
+        @Description("Name of the MongoDB service")
         name: string,
-        @Option("yes", {
-            type: "boolean",
-            alias: "y",
-            description: "Skip confirmation"
-        })
+        @Option("yes", "y")
+        @Description("Skip confirmation")
         yes?: boolean,
-        @Option("force", {
-            type: "boolean",
-            alias: "f",
-            description: "Force deletion"
-        })
+        @Option("force", "f")
+        @Description("Force deletion")
         force?: boolean
     ): Promise<void> {
         await this.mongodbService.stop(name);
@@ -157,6 +133,7 @@ export class MongodbController {
     @Description("Sets a specified MongoDB service as the default, or prints the current default when no name is given.")
     public async use(
         @Param("name")
+        @Description("Name of the MongoDB service")
         name?: string
     ): Promise<string | undefined> {
         if(!name) {
@@ -172,12 +149,10 @@ export class MongodbController {
     @Description("Starts a specified MongoDB service and optionally restarts it if already running.")
     public async start(
         @Param("name")
+        @Description("Name of the MongoDB service")
         name?: string,
-        @Option("restart", {
-            type: "boolean",
-            alias: "r",
-            description: "Restart the service if already running"
-        })
+        @Option("restart", "r")
+        @Description("Restart the service if already running")
         restart?: boolean
     ): Promise<void> {
         await this.mongodbService.start(name, restart);
@@ -188,6 +163,7 @@ export class MongodbController {
     @Description("Stops a specified MongoDB service instance.")
     public async stop(
         @Param("name")
+        @Description("Name of the MongoDB service")
         name?: string
     ): Promise<void> {
         await this.mongodbService.stop(name);
@@ -203,6 +179,7 @@ export class MongodbController {
     @Command("mongodb:backup [name]")
     public async backup(
         @Param("name")
+        @Description("Name of the MongoDB service")
         service?: string,
         @Option("database", "d")
         @Description("Database name to back up")
@@ -225,6 +202,7 @@ export class MongodbController {
     @Command("mongodb:restore [name]")
     public async restore(
         @Param("name")
+        @Description("Name of the MongoDB service")
         service?: string,
         @Option("database", "d")
         @Description("Database name to restore")
