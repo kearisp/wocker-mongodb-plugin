@@ -1,7 +1,7 @@
 {
     "name": "@wocker/mongodb-plugin",
     "type": "commonjs",
-    "version": "1.0.15",
+    "version": "1.0.16",
     "author": "Kris Papercut <krispcut@gmail.com>",
     "description": "Mongodb plugin for wocker",
     "license": "MIT",
@@ -27,8 +27,8 @@
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "dependencies": {
-        "@wocker/core": "^1.1.0",
-        "@wocker/helpers": "^1.0.0",
+        "@wocker/core": "^1.2.0",
+        "@wocker/helpers": "^1.2.0",
         "@wocker/prompts": "^1.0.0",
         "cli-table3": "^0.6.5",
         "date-fns": "^4.1.0"
